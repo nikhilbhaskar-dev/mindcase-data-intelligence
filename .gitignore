@@ -1,0 +1,31 @@
+# Local spec PDFs
+FIle-Structure.pdf
+Prompt.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Databases & local env
+*.db
+*.sqlite
+*.sqlite3
+.env
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.log
