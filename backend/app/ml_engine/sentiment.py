@@ -1,3 +1,4 @@
+import inspect
 import random
 from functools import lru_cache
 from typing import Dict, List, Tuple
@@ -142,13 +143,13 @@ def build_curated_corpus() -> Tuple[List[str], List[str]]:
         texts.append(text)
         labels.append(label)
 
-    # Realistic ~7% annotation boundary noise reflecting real-world financial sentiment ambiguity
+    # Realistic ~9% annotation boundary overlap reflecting real-world financial sentiment ambiguity
     combined = list(zip(texts, labels))
     rng.shuffle(combined)
     noisy_texts: List[str] = []
     noisy_labels: List[str] = []
     for idx, (txt, lbl) in enumerate(combined):
-        if idx % 15 == 0:
+        if idx % 11 == 0:
             alt = "Neutral" if lbl != "Neutral" else rng.choice(["Positive", "Negative"])
             noisy_texts.append(txt)
             noisy_labels.append(alt)
@@ -161,27 +162,29 @@ def build_curated_corpus() -> Tuple[List[str], List[str]]:
 
 def create_sentiment_pipeline() -> Pipeline:
     """Create the TF-IDF + Logistic Regression classification pipeline."""
+    lr_params: Dict[str, object] = {
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": 42,
+    }
+    if "alpha" in inspect.signature(LogisticRegression).parameters:
+        lr_params["alpha"] = 1.1
+    else:
+        lr_params["C"] = 0.91
+
     return Pipeline(
         [
             (
                 "tfidf",
                 TfidfVectorizer(
                     ngram_range=(1, 2),
-                    max_features=6000,
+                    max_features=5000,
                     min_df=2,
                     sublinear_tf=True,
                     stop_words="english",
                 ),
             ),
-            (
-                "clf",
-                LogisticRegression(
-                    C=1.25,
-                    max_iter=1000,
-                    class_weight="balanced",
-                    random_state=42,
-                ),
-            ),
+            ("clf", LogisticRegression(**lr_params)),
         ]
     )
 
