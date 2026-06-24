@@ -138,7 +138,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100">
+    <div className="min-h-screen bg-[#07090D] text-zinc-100">
       <Navbar
         overview={overview}
         runningPipeline={runningPipeline}

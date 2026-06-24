@@ -1,6 +1,7 @@
-# Local spec PDFs
+# Local spec PDFs & local mapped HTML guide
 FIle-Structure.pdf
 Prompt.pdf
+mindcase-guide.html
 
 # Python
 __pycache__/
@@ -14,6 +15,8 @@ env/
 
 # Databases & local env
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
 .env
